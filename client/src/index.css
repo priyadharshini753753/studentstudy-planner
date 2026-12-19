@@ -1,0 +1,98 @@
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --border: #e5e7eb;
+  --danger: #dc2626;
+  --warn: #d97706;
+  --ok: #16a34a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { margin: 0 0 0.4rem; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.muted { color: var(--muted); margin: 0; }
+
+/* Navbar */
+.navbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+  background: var(--card); border-bottom: 1px solid var(--border); padding: 0.75rem 1.25rem;
+}
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--primary); }
+.nav-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.nav-user { color: var(--muted); }
+
+/* Buttons */
+.btn {
+  display: inline-block; border: 1px solid var(--primary); background: var(--primary); color: #fff;
+  padding: 0.55rem 1.1rem; border-radius: 8px; font-size: 0.95rem; cursor: pointer; text-align: center;
+}
+.btn:hover { background: var(--primary-dark); text-decoration: none; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-outline { background: transparent; color: var(--primary); }
+.btn-outline:hover { background: #eef2ff; }
+.btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.btn-danger:hover { background: #fef2f2; }
+.btn-small { padding: 0.35rem 0.75rem; font-size: 0.85rem; }
+
+/* Cards & forms */
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.1rem 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.auth-page { display: flex; justify-content: center; padding-top: 1rem; }
+.form { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 0.9rem; }
+.auth-page .form { max-width: 100%; }
+.auth-page > .card { max-width: 440px; }
+label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; font-weight: 600; flex: 1; }
+input, select {
+  padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; font-family: inherit;
+}
+input:focus, select:focus { outline: 2px solid #c7d2fe; border-color: var(--primary); }
+.row { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+.field-error { color: var(--danger); font-size: 0.8rem; font-weight: 400; }
+.form-footer { text-align: center; margin: 0; font-size: 0.9rem; color: var(--muted); }
+.alert { padding: 0.6rem 0.8rem; border-radius: 8px; margin: 0 0 1rem; font-size: 0.9rem; }
+.alert-error { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+
+/* Dashboard */
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.section-title { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; }
+.empty { color: var(--muted); text-align: center; }
+
+.progress-stats { display: flex; gap: 2rem; flex-wrap: wrap; margin: 0.75rem 0 1rem; }
+.stat { display: flex; flex-direction: column; }
+.stat-number { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+.stat-label { color: var(--muted); font-size: 0.85rem; }
+.progress-bar { height: 10px; background: #e0e7ff; border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); transition: width 0.3s; }
+
+/* Session cards */
+.session { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; border-left: 5px solid var(--border); }
+.session.due-now { border-left-color: var(--warn); background: #fffbeb; }
+.session.overdue { border-left-color: var(--danger); background: #fef2f2; }
+.session.completed { border-left-color: var(--ok); }
+.session-title { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.topic { margin: 0; }
+.meta { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.85rem; }
+.session-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.badge { font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.03em; }
+.badge-due-now { background: #fde68a; color: #92400e; }
+.badge-overdue { background: #fecaca; color: #991b1b; }
+.badge-completed { background: #bbf7d0; color: #166534; }
